@@ -4,10 +4,7 @@ from dataclasses import dataclass
 from typing import override
 
 from homeassistant.components import persistent_notification
-from homeassistant.components.number import (
-    NumberEntity,
-    NumberEntityDescription,
-)
+from homeassistant.components.number import NumberEntity, NumberEntityDescription
 from homeassistant.const import EntityCategory, UnitOfPower
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
@@ -19,7 +16,6 @@ from . import VartaConfigEntry
 from .const import DOMAIN
 from .coordinator import VartaCoordinator
 from .external_control import normalize_charging_power, normalize_discharging_power
-
 
 PARALLEL_UPDATES = 0
 
