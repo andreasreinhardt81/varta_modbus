@@ -96,5 +96,15 @@
         "name": "Maximum charging power"
       }
     }
+  },
+  "exceptions": {
+    "power_adjusted": {
+      "message": "The requested {power_type} ({requested} W) is not permitted. The value was automatically adjusted to **{corrected} W**. Allowed values are 0 W or at least 500 W (charging), or at most -500 W (discharging)."
+    }
+  },
+  "common": {
+    "power_adjusted_title": "VARTA: Power limit adjusted",
+    "charging_power_label": "charging power",
+    "discharging_power_label": "discharging power"
   }
 }
