@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from typing import override
 
 from homeassistant.components import persistent_notification
-from homeassistant.helpers.translation import async_get_translations
 from homeassistant.components.number import (
     NumberEntity,
     NumberEntityDescription,
@@ -13,6 +12,7 @@ from homeassistant.const import EntityCategory, UnitOfPower
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VartaConfigEntry
@@ -116,17 +116,19 @@ class VartaNumber(
         return float(value) if value is not None else None
 
     async def async_set_native_value(self, value: float) -> None:
-        """Normalize the limit and show a localized UI notification."""
+        """Normalize power and show a localized notification if adjusted."""
         requested = int(value)
         field = self.entity_description.field
+        control = self.coordinator.device.external_control
+
         if field == "maximum_discharging_power":
             corrected = normalize_discharging_power(requested)
             label_key = "discharging_power_label"
-            await self.coordinator.device.external_control.async_set_discharging_power(corrected)
+            await control.async_set_discharging_power(corrected)
         elif field == "maximum_charging_power":
             corrected = normalize_charging_power(requested)
             label_key = "charging_power_label"
-            await self.coordinator.device.external_control.async_set_charging_power(corrected)
+            await control.async_set_charging_power(corrected)
         else:
             return
 
@@ -135,23 +137,39 @@ class VartaNumber(
             return
 
         language = self.hass.config.language
-        translations = await async_get_translations(self.hass, language, "exceptions", {DOMAIN})
-        common = await async_get_translations(self.hass, language, "common", {DOMAIN})
+        translations = await async_get_translations(
+            self.hass, language, "exceptions", {DOMAIN}
+        )
+        common = await async_get_translations(
+            self.hass, language, "common", {DOMAIN}
+        )
         prefix = f"component.{DOMAIN}."
-        if prefix + "exceptions.power_adjusted.message" not in translations:
-            translations = await async_get_translations(self.hass, "en", "exceptions", {DOMAIN})
-        if prefix + f"common.{label_key}" not in common:
-            common = await async_get_translations(self.hass, "en", "common", {DOMAIN})
+        message_key = prefix + "exceptions.power_adjusted.message"
+        label_translation_key = prefix + f"common.{label_key}"
+        title_key = prefix + "common.power_adjusted_title"
+
+        if message_key not in translations:
+            translations = await async_get_translations(
+                self.hass, "en", "exceptions", {DOMAIN}
+            )
+        if label_translation_key not in common:
+            common = await async_get_translations(
+                self.hass, "en", "common", {DOMAIN}
+            )
 
         message = translations.get(
-            prefix + "exceptions.power_adjusted.message",
+            message_key,
             "Power limit adjusted from {requested} W to {corrected} W.",
         )
-        label = common.get(prefix + f"common.{label_key}", field)
-        title = common.get(prefix + "common.power_adjusted_title", "VARTA: Power limit adjusted")
+        label = common.get(label_translation_key, field)
+        title = common.get(title_key, "VARTA: Power limit adjusted")
         persistent_notification.async_create(
             self.hass,
-            message.format(power_type=label, requested=requested, corrected=corrected),
+            message.format(
+                power_type=label,
+                requested=requested,
+                corrected=corrected,
+            ),
             title=title,
             notification_id=f"{DOMAIN}_{field}_adjusted",
         )
