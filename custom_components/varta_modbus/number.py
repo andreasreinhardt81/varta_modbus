@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from typing import override
 
+from homeassistant.components import persistent_notification
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.components.number import (
     NumberEntity,
     NumberEntityDescription,
@@ -17,6 +19,7 @@ from . import VartaConfigEntry
 from .const import DOMAIN
 from .coordinator import VartaCoordinator
 from .external_control import normalize_charging_power, normalize_discharging_power
+
 
 PARALLEL_UPDATES = 0
 
@@ -85,10 +88,14 @@ class VartaNumber(
     ) -> None:
         """Initialize the number entity."""
         super().__init__(coordinator)
+
         self.entity_description = description
+
         device = coordinator.device
         serial = device.identity.serial_number or entry.entry_id
+
         self._attr_unique_id = f"{serial}_{description.key}"
+
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, serial)},
             manufacturer="VARTA",
@@ -105,40 +112,46 @@ class VartaNumber(
             self.coordinator.device.battery,
             self.entity_description.field,
         )
+
         return float(value) if value is not None else None
 
     async def async_set_native_value(self, value: float) -> None:
-        """Write a supported VARTA power limit and notify on adjustment."""
+        """Normalize the limit and show a localized UI notification."""
         requested = int(value)
         field = self.entity_description.field
-
         if field == "maximum_discharging_power":
             corrected = normalize_discharging_power(requested)
-            await self.coordinator.device.external_control.async_set_discharging_power(
-                corrected
-            )
-            label = "Entladeleistung"
+            label_key = "discharging_power_label"
+            await self.coordinator.device.external_control.async_set_discharging_power(corrected)
         elif field == "maximum_charging_power":
             corrected = normalize_charging_power(requested)
-            await self.coordinator.device.external_control.async_set_charging_power(
-                corrected
-            )
-            label = "Ladeleistung"
+            label_key = "charging_power_label"
+            await self.coordinator.device.external_control.async_set_charging_power(corrected)
         else:
             return
 
         await self.coordinator.async_request_refresh()
+        if corrected == requested:
+            return
 
-        if corrected != requested:
-            persistent_notification.async_create(
-                self.hass,
-                (
-                    f"Der eingegebene Wert für die {label} ({requested} W) "
-                    f"ist nicht zulässig. Es wurde automatisch "
-                    f"**{corrected} W** eingestellt. "
-                    "Zulässig sind 0 W oder Werte ab 500 W "
-                    "(Laden) bzw. bis -500 W (Entladen)."
-                ),
-                title="VARTA: Leistungswert angepasst",
-                notification_id=f"{DOMAIN}_{field}_adjusted",
-            )
+        language = self.hass.config.language
+        translations = await async_get_translations(self.hass, language, "exceptions", {DOMAIN})
+        common = await async_get_translations(self.hass, language, "common", {DOMAIN})
+        prefix = f"component.{DOMAIN}."
+        if prefix + "exceptions.power_adjusted.message" not in translations:
+            translations = await async_get_translations(self.hass, "en", "exceptions", {DOMAIN})
+        if prefix + f"common.{label_key}" not in common:
+            common = await async_get_translations(self.hass, "en", "common", {DOMAIN})
+
+        message = translations.get(
+            prefix + "exceptions.power_adjusted.message",
+            "Power limit adjusted from {requested} W to {corrected} W.",
+        )
+        label = common.get(prefix + f"common.{label_key}", field)
+        title = common.get(prefix + "common.power_adjusted_title", "VARTA: Power limit adjusted")
+        persistent_notification.async_create(
+            self.hass,
+            message.format(power_type=label, requested=requested, corrected=corrected),
+            title=title,
+            notification_id=f"{DOMAIN}_{field}_adjusted",
+        )
