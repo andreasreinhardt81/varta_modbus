@@ -1,5 +1,7 @@
 """Tests for VARTA battery register model power-limit normalization."""
 
+from types import SimpleNamespace
+
 import pytest
 
 from custom_components.varta_modbus.vendor.varta_modbus.model import (
@@ -111,3 +113,24 @@ def test_varta_state_values():
     assert VartaState.ERROR == 5
     assert VartaState.SERVICE == 6
     assert VartaState.ISLANDING == 7
+
+
+@pytest.mark.parametrize(
+    ("active_power", "expected_charging", "expected_discharging"),
+    [
+        (None, None, None),
+        (0, 0, 0),
+        (1500, 1500, 0),
+        (-1200, 0, 1200),
+    ],
+)
+def test_battery_derived_power_properties(
+    active_power, expected_charging, expected_discharging
+):
+    """Cover both branches of the derived battery power properties."""
+    battery = SimpleNamespace(active_power=active_power)
+    charging = Battery.charging_power.fget(battery)
+    discharging = Battery.discharging_power.fget(battery)
+
+    assert charging == expected_charging
+    assert discharging == expected_discharging
