@@ -96,5 +96,15 @@
         "name": "Maximale Ladeleistung"
       }
     }
+  },
+  "exceptions": {
+    "power_adjusted": {
+      "message": "Der eingegebene Wert für die {power_type} ({requested} W) ist nicht zulässig. Es wurde automatisch **{corrected} W** eingestellt. Zulässig sind 0 W oder Werte ab 500 W (Laden) bzw. bis -500 W (Entladen)."
+    }
+  },
+  "common": {
+    "power_adjusted_title": "VARTA: Leistungswert angepasst",
+    "charging_power_label": "Ladeleistung",
+    "discharging_power_label": "Entladeleistung"
   }
 }
