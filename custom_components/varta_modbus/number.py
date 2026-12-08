@@ -15,7 +15,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import VartaConfigEntry
 from .const import DOMAIN
 from .coordinator import VartaCoordinator
-from .external_control import normalize_charging_power, normalize_discharging_power
+from .vendor.varta_modbus.external_control import normalize_charging_power, normalize_discharging_power
 
 PARALLEL_UPDATES = 0
 
