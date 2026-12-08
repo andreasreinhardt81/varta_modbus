@@ -13,26 +13,18 @@ from modbus_connection.model import (
 
 
 def validate_maximum_discharging_power(value: int) -> int:
-    """Validate maximum discharge power."""
+    """Normalize maximum discharge power to supported values."""
     value = int(value)
-
-    if value != 0 and value > -500:
-        raise ValueError(
-            "Maximum discharge power must be 0 W or below -500 W"
-        )
-
+    if -500 < value < 0:
+        return 0 if value >= -100 else -500
     return value
 
 
 def validate_maximum_charging_power(value: int) -> int:
-    """Validate maximum charge power."""
+    """Normalize maximum charge power to supported values."""
     value = int(value)
-
-    if value != 0 and value < 500:
-        raise ValueError(
-            "Maximum charge power must be 0 W or above 500 W"
-        )
-
+    if 0 < value < 500:
+        return 0 if value <= 100 else 500
     return value
 
 
