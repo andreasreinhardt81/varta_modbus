@@ -11,12 +11,12 @@
   "dependencies": [
     "modbus"
   ],
-  "documentation": "https://github.com/andreasreinhardt81/varta_modbus_hacs",
+  "documentation": "https://github.com/andreasreinhardt81/varta_modbus",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/andreasreinhardt81/varta_modbus_hacs/issues",
+  "issue_tracker": "https://github.com/andreasreinhardt81/varta_modbus/issues",
   "requirements": [
     "modbus-connection>=4.12.7"
   ],
-  "version": "1.2.0"
+  "version": "1.2.2"
 }
