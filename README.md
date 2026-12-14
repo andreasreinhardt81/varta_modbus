@@ -3,7 +3,7 @@
 # VARTA Modbus
 
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-green.svg)](https://www.home-assistant.io/)
-[![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://www.hacs.xyz/)
+[![Marketplace](https://img.shields.io/badge/Marketplace-green.svg)](https://next.home-assistant.io/integrations/marketplace/)
 [![Latest Release](https://img.shields.io/github/v/release/andreasreinhardt81/varta_modbus?display_name=tag&sort=semver)](https://github.com/andreasreinhardt81/varta_modbus/releases/latest)
 [![Code Coverage](https://img.shields.io/badge/Coverage-100%25-brightgreen.svg)](https://github.com/andreasreinhardt81/varta_modbus)
 [![Validate HACS & Hassfest](https://github.com/andreasreinhardt81/varta_modbus/actions/workflows/validate.yml/badge.svg)](https://github.com/andreasreinhardt81/varta_modbus/actions/workflows/validate.yml)
