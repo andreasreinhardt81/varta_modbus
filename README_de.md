@@ -109,37 +109,12 @@ Standardwerte:
 
 # Installation
 
-## HACS
+## HACS / Marketplace
 
-1. HACS öffnen
-2. Integrationen auswählen
-3. Benutzerdefinierte Repositories öffnen
-4. Dieses Repository als Integration hinzufügen
+1. HACS bzw. Marketplace öffnen
 5. Nach „VARTA Modbus“ suchen
 6. Installation durchführen
 7. Home Assistant neu starten
-
-## Manuelle Installation
-
-Ordner:
-
-```text
-custom_components/varta_modbus
-```
-
-kopieren nach:
-
-```text
-config/custom_components/
-```
-
-Danach Home Assistant neu starten und die Integration unter:
-
-```text
-Einstellungen → Geräte & Dienste → Integration hinzufügen
-```
-
-hinzufügen.
 
 ---
 
