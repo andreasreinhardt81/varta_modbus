@@ -119,7 +119,7 @@ mode: single
 
 # Requirements
 
-- Home Assistant 2026.9 or newer
+- Home Assistant 2026.11 or newer
 - VARTA energy storage system with Modbus TCP access
 - Network connectivity between Home Assistant and the VARTA system
 
@@ -134,37 +134,12 @@ Default values:
 
 # Installation
 
-## HACS
+## HACS / Marketplace
 
-1. Open HACS
-2. Select **Integrations**
-3. Open **Custom repositories**
-4. Add this repository as an **Integration**
-5. Search for **VARTA Modbus**
-6. Install
-7. Restart Home Assistant
-
-## Manual Installation
-
-Copy:
-
-```text
-custom_components/varta_modbus
-```
-
-to:
-
-```text
-config/custom_components/
-```
-
-Restart Home Assistant and add the integration via:
-
-```text
-Settings → Devices & Services → Add Integration
-```
-
----
+1. Open HACS / Marketplace
+2. Search for **VARTA Modbus**
+3. Install
+4. Restart Home Assistant
 
 # Configuration
 
