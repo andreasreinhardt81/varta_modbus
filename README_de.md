@@ -4,10 +4,10 @@
 
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-green.svg)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://www.hacs.xyz/)
-[![Latest Release](https://img.shields.io/github/v/release/andreasreinhardt81/varta_modbus_hacs?display_name=tag&sort=semver)](https://github.com/andreasreinhardt81/varta_modbus_hacs/releases/latest)
-[![Code Coverage](https://img.shields.io/badge/Coverage-100%25-brightgreen.svg)](https://github.com/andreasreinhardt81/varta_modbus_hacs)
-[![Validate HACS & Hassfest](https://github.com/andreasreinhardt81/varta_modbus_hacs/actions/workflows/validate.yml/badge.svg)](https://github.com/andreasreinhardt81/varta_modbus_hacs/actions/workflows/validate.yml)
-[![CI - Lint & Test](https://github.com/andreasreinhardt81/varta_modbus_hacs/actions/workflows/CI.yml/badge.svg)](https://github.com/andreasreinhardt81/varta_modbus_hacs/actions/workflows/CI.yml)
+[![Latest Release](https://img.shields.io/github/v/release/andreasreinhardt81/varta_modbus?display_name=tag&sort=semver)](https://github.com/andreasreinhardt81/varta_modbus/releases/latest)
+[![Code Coverage](https://img.shields.io/badge/Coverage-100%25-brightgreen.svg)](https://github.com/andreasreinhardt81/varta_modbus)
+[![Validate HACS & Hassfest](https://github.com/andreasreinhardt81/varta_modbus/actions/workflows/validate.yml/badge.svg)](https://github.com/andreasreinhardt81/varta_modbus/actions/workflows/validate.yml)
+[![CI - Lint & Test](https://github.com/andreasreinhardt81/varta_modbus/actions/workflows/CI.yml/badge.svg)](https://github.com/andreasreinhardt81/varta_modbus/actions/workflows/CI.yml)
 
 Home-Assistant-Integration für VARTA-Energiespeichersysteme auf Basis von Modbus TCP und der modernen gemeinsamen Modbus-Verbindungsarchitektur von Home Assistant.
 
