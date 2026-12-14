@@ -94,7 +94,7 @@ mode: single
 
 # Voraussetzungen
 
-- Home Assistant 2026.9 oder neuer
+- Home Assistant 2026.11 oder neuer
 - VARTA-Energiespeicher mit Modbus-TCP-Unterstützung
 - Netzwerkverbindung zwischen Home Assistant und Speicher
 
